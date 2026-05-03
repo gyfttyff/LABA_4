@@ -30,24 +30,23 @@ func bisection(a, b, eps float64) {
 		c := (a + b) / 2.0
 		intervals = append(intervals, [2]float64{a, b})
 		fmt.Printf("%-5d %-12.5f %-12.5f %-15.5f\n", k, a, b, math.Abs(b-a))
-		if f(a)*f(c) < 0 {
+		if f(a)*f(c) <= 0 {
 			b = c
 		} else {
 			a = c
 		}
 		k++
 	}
-
 	if len(intervals) > 0 {
 		last := intervals[len(intervals)-1]
 		fmt.Printf("Последний отрезок: [%.5f; %.5f]\n", last[0], last[1])
 	}
-	fmt.Printf("Корень ≈ %.5f\n", (a+b)/2.0)
+	fmt.Printf("Корень ≈ %.6f\n", (a+b)/2.0)
 }
 
 func newton(x0, eps float64) {
 	fmt.Println("\n=== Метод Ньютона ===")
-	fmt.Printf("%-5s %-12s %-12s %-15s\n", "N", "xn", "xn+1", "|diff|")
+	fmt.Printf("%-5s %-12s %-12s %-15s\n", "N", "xn", "xn+1", "ε")
 
 	var history []float64
 	x := x0
@@ -59,7 +58,7 @@ func newton(x0, eps float64) {
 			dfx = 1e-12
 		}
 		xNext := x - fx/dfx
-		history = append(history, x)
+		history = append(history, x) 
 		fmt.Printf("%-5d %-12.5f %-12.5f %-15.5f\n", k, x, xNext, math.Abs(xNext-x))
 		x = xNext
 		k++
@@ -72,7 +71,7 @@ func newton(x0, eps float64) {
 
 func simpleIteration(x0, eps float64) {
 	fmt.Println("\n=== Метод простых итераций ===")
-	fmt.Printf("%-5s %-12s %-12s %-15s\n", "N", "xn", "xn+1", "|diff|")
+	fmt.Printf("%-5s %-12s %-12s %-15s\n", "N", "xn", "xn+1", "ε")
 
 	x := x0
 	k := 0

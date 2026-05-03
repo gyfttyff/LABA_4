@@ -14,26 +14,26 @@ void bisection(double a, double b, double eps) {
     cout << left << setw(5) << "N" << setw(12) << "a" << setw(12) << "b" << setw(15) << "b - a\n";
     vector<pair<double, double>> intervals;
     int k = 0;
-    while (abs(b - a) > eps) {
+    
+    while (std::abs(b - a) > eps) {
         double c = (a + b) / 2.0;
         intervals.emplace_back(a, b);
         cout << setw(5) << k << setw(12) << fixed << setprecision(5) << a 
-             << setw(12) << b << setw(15) << abs(b - a) << "\n";
-        if (f(a) * f(c) < 0) b = c;
-        else a = c;
+             << setw(12) << b << setw(15) << std::abs(b - a) << "\n";
+        if (f(a) * f(c) <= 0) b = c;
+	else a = c;
         k++;
     }
-    // Исправлено: выводим последний отрезок корректно
     if (!intervals.empty()) {
         auto last = intervals.back();
         cout << "Последний отрезок: [" << last.first << "; " << last.second << "]\n";
     }
-    cout << "Корень ≈ " << (a + b) / 2.0 << "\n";
+    cout << fixed << setprecision(6) << "Корень ≈ " << (a + b) / 2.0 << "\n";
 }
 
 void newton(double x0, double eps) {
     cout << "\n=== Метод Ньютона ===\n";
-    cout << left << setw(5) << "N" << setw(12) << "xn" << setw(12) << "xn+1" << setw(15) << "|diff|\n";
+    cout << left << setw(5) << "N" << setw(12) << "xn" << setw(12) << "xn+1" << setw(15) << "ε\n";
     vector<double> history; 
     double x = x0;
     int k = 0;
@@ -53,7 +53,7 @@ void newton(double x0, double eps) {
 
 void simple_iteration(double x0, double eps) {
     cout << "\n=== Метод простых итераций ===\n";
-    cout << left << setw(5) << "N" << setw(12) << "xn" << setw(12) << "xn+1" << setw(15) << "|diff|\n";
+    cout << left << setw(5) << "N" << setw(12) << "xn" << setw(12) << "xn+1" << setw(15) << "ε\n";
     double x = x0;
     int k = 0;
     vector<double> steps;
